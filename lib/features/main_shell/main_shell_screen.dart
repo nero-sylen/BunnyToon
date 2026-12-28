@@ -5,6 +5,11 @@ import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 import '../../shared/widgets/floating_bottom_nav.dart';
 import '../../shared/widgets/platform_switcher.dart';
+import '../discover/discover_screen.dart';
+import '../home/home_screen.dart';
+import '../library/library_screen.dart';
+import '../search/search_screen.dart';
+import '../settings/settings_screen.dart';
 
 class MainShellScreen extends StatefulWidget {
   const MainShellScreen({super.key});
@@ -16,18 +21,16 @@ class MainShellScreen extends StatefulWidget {
 class _MainShellScreenState extends State<MainShellScreen> {
   int _currentIndex = 0;
 
-  // Di Fase 5 tiap slot ini diganti ke HomeScreen, LibraryScreen, DiscoverScreen, SettingsScreen.
   final List<Widget> _pages = const <Widget>[
-    _TabPlaceholder(label: 'Home'),
-    _TabPlaceholder(label: 'Library'),
-    _TabPlaceholder(label: 'Discover'),
-    _TabPlaceholder(label: 'Setting'),
+    HomeScreen(),
+    LibraryScreen(),
+    DiscoverScreen(),
+    SettingsScreen(),
   ];
 
   void _openSearch() {
-    // Disambungkan ke SearchScreen di Fase 5.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('SearchScreen akan disambungkan di Fase 5')),
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const SearchScreen()),
     );
   }
 
@@ -99,26 +102,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
       bottomNavigationBar: FloatingBottomNav(
         currentIndex: _currentIndex,
         onTap: (int idx) => setState(() => _currentIndex = idx),
-      ),
-    );
-  }
-}
-
-class _TabPlaceholder extends StatelessWidget {
-  const _TabPlaceholder({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        '$label Screen',
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: AppTheme.textSecondary,
-        ),
       ),
     );
   }
