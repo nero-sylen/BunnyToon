@@ -1,0 +1,44 @@
+name: bunnytoon
+description: Aplikasi baca novel multi-source (Fizzo, Wattpad, NovelToon) dengan Flutter + QuickJS.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Network & HTML bridge untuk QuickJS
+  dio: ^5.7.0
+  html: ^0.15.5
+
+  # QuickJS runtime
+  flutter_qjs: ^0.3.2
+
+  # Secure token storage (auth backend Neon)
+  flutter_secure_storage: ^9.2.2
+
+  # UI & media
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  google_fonts: ^6.2.1
+  lucide_icons_flutter: ^1.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/plugins/fizzo.js
+    - assets/plugins/wattpad.js
+    - assets/plugins/noveltoon.js
+    - assets/images/bunnytoon_logo.png
